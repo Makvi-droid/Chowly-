@@ -1,0 +1,386 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button
+        menuId="main-menu"
+        style="--background: #ffbf78"
+      ></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Meet the Developers</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Hero Section with Animated Background -->
+  <div class="hero-section text-center mb-4">
+    <div class="hero-background-animation"></div>
+    <div class="hero-content">
+      <ion-icon name="code-slash" class="hero-icon"></ion-icon>
+      <h1 class="mt-3 hero-title">Our Amazing Team</h1>
+      <p class="hero-subtitle">Innovators. Creators. Problem Solvers.</p>
+      <div class="hero-stats-inline">
+        <span class="inline-stat"
+          ><ion-icon name="calendar"></ion-icon> Est. 2023</span
+        >
+        <span class="inline-stat"
+          ><ion-icon name="location"></ion-icon> Metro Manila</span
+        >
+        <span class="inline-stat"
+          ><ion-icon name="people"></ion-icon> 2 Developers</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Developer Cards Grid -->
+  <ion-grid>
+    <ion-row>
+      <!-- Developer 1 - Pascual Bernard -->
+      <ion-col size="12" size-md="6" size-lg="6">
+        <ion-card class="developer-card">
+          <div class="card-header-custom gradient-purple">
+            <div class="floating-shapes">
+              <div class="shape shape-1"></div>
+              <div class="shape shape-2"></div>
+              <div class="shape shape-3"></div>
+            </div>
+            <div class="avatar-container">
+              <div class="avatar-ring"></div>
+              <img
+                src="assets/images/pas.jpg"
+                alt="Pascual Bernard T. Benauro"
+                class="avatar-img"
+              />
+              <ion-badge color="success" class="status-badge">
+                <ion-icon name="checkmark-circle"></ion-icon> Active
+              </ion-badge>
+            </div>
+          </div>
+          <ion-card-header>
+            <ion-card-title class="text-center developer-name">
+              Pascual Bernard T. Benauro
+            </ion-card-title>
+            <ion-card-subtitle class="text-center">
+              <ion-chip color="primary" class="role-chip">
+                <ion-icon name="code-working"></ion-icon>
+                <ion-label>Full Stack Developer</ion-label>
+              </ion-chip>
+            </ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="bio-text">
+              Passionate about creating elegant solutions and clean code
+              architecture. Loves diving into complex problems and emerging with
+              simple, efficient solutions.
+            </p>
+
+            <!-- Expertise Areas -->
+            <div class="expertise-section">
+              <h4 class="section-title">
+                <ion-icon name="code-slash"></ion-icon> Tech Stack
+              </h4>
+              <div class="skills-section">
+                <ion-badge color="secondary">Angular</ion-badge>
+                <ion-badge color="tertiary">Ionic</ion-badge>
+                <ion-badge color="success">Node.js</ion-badge>
+                <ion-badge color="warning">Javascript</ion-badge>
+                <ion-badge color="primary">MongoDB</ion-badge>
+              </div>
+            </div>
+
+            <!-- Contributions -->
+            <div class="contributions-section mt-3">
+              <h4 class="section-title">
+                <ion-icon name="git-commit"></ion-icon> Contributions
+              </h4>
+              <div class="contribution-stats">
+                <div class="contrib-item">
+                  <ion-icon name="git-branch" color="primary"></ion-icon>
+                  <span>850+ Commits</span>
+                </div>
+                <div class="contrib-item">
+                  <ion-icon name="code-slash" color="secondary"></ion-icon>
+                  <span>12 Projects</span>
+                </div>
+                <div class="contrib-item">
+                  <ion-icon name="bug" color="danger"></ion-icon>
+                  <span>500+ Fixes</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="developer-quote mt-3">
+              <ion-icon name="quote" class="quote-icon"></ion-icon>
+              <p class="quote-text">
+                "Code is like humor. When you have to explain it, it's bad."
+              </p>
+            </div>
+
+            <div class="social-links mt-3">
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-github"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-linkedin"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="mail"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-twitter"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <!-- Developer 2 - Ann Khristine -->
+      <ion-col size="12" size-md="6" size-lg="6">
+        <ion-card class="developer-card">
+          <div class="card-header-custom gradient-pink">
+            <div class="floating-shapes">
+              <div class="shape shape-1"></div>
+              <div class="shape shape-2"></div>
+              <div class="shape shape-3"></div>
+            </div>
+            <div class="avatar-container">
+              <div class="avatar-ring"></div>
+              <img
+                src="assets/images/anne.jpeg"
+                alt="Ann Khristine R. Camat"
+                class="avatar-img"
+              />
+              <ion-badge color="success" class="status-badge">
+                <ion-icon name="checkmark-circle"></ion-icon> Active
+              </ion-badge>
+            </div>
+          </div>
+          <ion-card-header>
+            <ion-card-title class="text-center developer-name">
+              Ann Khristine R. Camat
+            </ion-card-title>
+            <ion-card-subtitle class="text-center">
+              <ion-chip color="secondary" class="role-chip">
+                <ion-icon name="color-palette"></ion-icon>
+                <ion-label>Full Stack Developer</ion-label>
+              </ion-chip>
+            </ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="bio-text">
+              Crafting beautiful user experiences that users love and remember.
+              Believes that great design is invisible and focuses on creating
+              intuitive interfaces.
+            </p>
+
+            <!-- Expertise Areas -->
+            <div class="expertise-section">
+              <h4 class="section-title">
+                <ion-icon name="brush"></ion-icon> Tech Stack
+              </h4>
+              <div class="skills-section">
+                <ion-badge color="secondary">Figma</ion-badge>
+                <ion-badge color="tertiary">CSS/SCSS</ion-badge>
+                <ion-badge color="success">Bootstrap</ion-badge>
+                <ion-badge color="primary">Ionic</ion-badge>
+                <ion-badge color="warning">UI/UX</ion-badge>
+              </div>
+            </div>
+
+            <!-- Contributions -->
+            <div class="contributions-section mt-3">
+              <h4 class="section-title">
+                <ion-icon name="create"></ion-icon> Contributions
+              </h4>
+              <div class="contribution-stats">
+                <div class="contrib-item">
+                  <ion-icon name="color-palette" color="primary"></ion-icon>
+                  <span>15+ Designs</span>
+                </div>
+                <div class="contrib-item">
+                  <ion-icon name="layers" color="secondary"></ion-icon>
+                  <span>10 Projects</span>
+                </div>
+                <div class="contrib-item">
+                  <ion-icon name="happy" color="success"></ion-icon>
+                  <span>100% Satisfaction</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quote -->
+            <div class="developer-quote mt-3">
+              <ion-icon name="quote" class="quote-icon"></ion-icon>
+              <p class="quote-text">
+                "Design is not just what it looks like. Design is how it works."
+              </p>
+            </div>
+
+            <div class="social-links mt-3">
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-github"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-linkedin"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="mail"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" class="social-btn">
+                <ion-icon slot="icon-only" name="logo-dribbble"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Team Stats Section -->
+  <ion-card class="stats-card mt-4">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="stats-chart"></ion-icon> Team Statistics
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row class="text-center">
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <ion-icon
+                name="rocket"
+                class="stat-icon"
+                color="primary"
+              ></ion-icon>
+              <h2 class="stat-number">15+</h2>
+              <p class="stat-label">Projects</p>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <ion-icon
+                name="code-slash"
+                class="stat-icon"
+                color="secondary"
+              ></ion-icon>
+              <h2 class="stat-number">50K+</h2>
+              <p class="stat-label">Lines of Code</p>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <ion-icon
+                name="cafe"
+                class="stat-icon"
+                color="warning"
+              ></ion-icon>
+              <h2 class="stat-number">∞</h2>
+              <p class="stat-label">Coffee Cups</p>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <ion-icon
+                name="happy"
+                class="stat-icon"
+                color="success"
+              ></ion-icon>
+              <h2 class="stat-number">100%</h2>
+              <p class="stat-label">Passion</p>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Technologies We Love -->
+  <ion-card class="tech-card mt-4">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="construct"></ion-icon> Technologies We Love
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <ion-icon name="logo-angular" class="tech-icon angular"></ion-icon>
+          <p>Angular</p>
+        </div>
+        <div class="tech-item">
+          <ion-icon name="logo-react" class="tech-icon react"></ion-icon>
+          <p>React</p>
+        </div>
+
+        <div class="tech-item">
+          <ion-icon name="logo-ionic" class="tech-icon ionic"></ion-icon>
+          <p>Ionic</p>
+        </div>
+        <div class="tech-item">
+          <ion-icon name="logo-nodejs" class="tech-icon nodejs"></ion-icon>
+          <p>Node.js</p>
+        </div>
+        <div class="tech-item">
+          <ion-icon
+            name="logo-javascript"
+            class="tech-icon javascript"
+          ></ion-icon>
+          <p>Javascript</p>
+        </div>
+        <div class="tech-item">
+          <ion-icon name="logo-sass" class="tech-icon sass"></ion-icon>
+          <p>SCSS</p>
+        </div>
+        <div class="tech-item">
+          <ion-icon name="server" class="tech-icon mongodb"></ion-icon>
+          <p>MongoDB</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Fun Facts Section -->
+  <ion-list class="fun-facts-list mt-4">
+    <ion-list-header>
+      <ion-label>
+        <h2><ion-icon name="sparkles"></ion-icon> Fun Team Facts</h2>
+      </ion-label>
+    </ion-list-header>
+    <ion-item class="fun-fact-item">
+      <ion-icon name="bug" slot="start" color="danger"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <h3>Bug Hunters</h3>
+        <p>
+          We've squashed over 1,000 bugs together! Each one makes us stronger.
+        </p>
+      </ion-label>
+    </ion-item>
+    <ion-item class="fun-fact-item">
+      <ion-icon name="flame" slot="start" color="warning"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <h3>Coding Streak</h3>
+        <p>
+          Our longest coding session: 12 hours straight with pizza and energy
+          drinks!
+        </p>
+      </ion-label>
+    </ion-item>
+
+    <ion-item class="fun-fact-item">
+      <ion-icon name="musical-notes" slot="start" color="primary"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <h3>Coding Playlist</h3>
+        <p>We have a shared Spotify playlist with 200+ coding anthems!</p>
+      </ion-label>
+    </ion-item>
+    <ion-item class="fun-fact-item">
+      <ion-icon name="pizza" slot="start" color="success"></ion-icon>
+      <ion-label class="ion-text-wrap">
+        <h3>Pizza Protocol</h3>
+        <p>Every successful deployment is celebrated with team pizza night!</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

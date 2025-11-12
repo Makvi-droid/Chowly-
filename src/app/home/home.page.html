@@ -1,0 +1,564 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="light">
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">
+      <span class="logo-text">🐾 Chowly</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToCart()">
+        <ion-icon name="cart-outline"></ion-icon>
+        <ion-badge color="danger" *ngIf="getCartCount() > 0">
+          {{ getCartCount() }}
+        </ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Bootstrap Carousel Hero Section -->
+  <section class="hero-carousel">
+    <div
+      id="heroCarousel"
+      class="carousel slide carousel-fade"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="0"
+          class="active"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#heroCarousel"
+          data-bs-slide-to="2"
+        ></button>
+      </div>
+
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="carousel-slide slide-1">
+            <div class="carousel-overlay"></div>
+            <div class="carousel-content">
+              <ion-badge color="warning" class="hero-badge pulse-animation">
+                🌟 #1 Dog Food Brand in PH
+              </ion-badge>
+              <h1 class="display-4 fw-bold text-white mt-3">
+                Healthy Meals for<br />
+                <span class="text-gradient-white">Happy Dogs</span>
+              </h1>
+              <p class="lead text-white mb-4">
+                Nutritious, tasty, and vet-approved dog food
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="carousel-slide slide-2">
+            <div class="carousel-overlay"></div>
+            <div class="carousel-content">
+              <ion-badge color="success" class="hero-badge">
+                🥩 100% Real Meat
+              </ion-badge>
+              <h1 class="display-4 fw-bold text-white mt-3">
+                Premium Ingredients<br />
+                <span class="text-gradient-white">Your Dog Deserves</span>
+              </h1>
+              <p class="lead text-white mb-4">
+                No fillers, no by-products, just pure nutrition
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+          <div class="carousel-slide slide-3">
+            <div class="carousel-overlay"></div>
+            <div class="carousel-content">
+              <ion-badge color="tertiary" class="hero-badge">
+                🎁 Special Offer
+              </ion-badge>
+              <h1 class="display-4 fw-bold text-white mt-3">
+                Buy 2 Get 1 Free<br />
+                <span class="text-gradient-white">Limited Time!</span>
+              </h1>
+              <p class="lead text-white mb-4">
+                Stock up and save on your dog's favorites
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#heroCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Ionic Segment Filter -->
+  <section class="filter-section py-3">
+    <div class="container">
+      <ion-segment [(ngModel)]="selectedCategory" color="primary">
+        <ion-segment-button value="all">
+          <ion-label>All Products</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="puppy">
+          <ion-label>Puppy</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="adult">
+          <ion-label>Adult</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="senior">
+          <ion-label>Senior</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+  </section>
+
+  <!-- Dog Photo Spot 1 - After Segment -->
+  <section class="dog-photo-spot py-4">
+    <div class="container">
+      <div class="text-center mb-3">
+        <h3 class="fw-bold">🐶 Our Happy Customers</h3>
+        <p class="text-muted">Meet some of the dogs who love Chowly!</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-3" *ngFor="let dogPhoto of dogPhotos1">
+          <div class="dog-photo-card">
+            <img
+              [src]="dogPhoto.image"
+              [alt]="dogPhoto.caption"
+              class="dog-photo-img"
+            />
+            <div class="dog-photo-overlay">
+              <p class="mb-0">{{ dogPhoto.caption }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section with Counter Animation -->
+  <section class="stats-section py-4 bg-light">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <ion-icon name="happy-outline" class="stat-icon"></ion-icon>
+            <h3 class="fw-bold mb-0 counter">10,000+</h3>
+            <p class="small text-muted mb-0">Happy Dogs</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <ion-icon name="ribbon-outline" class="stat-icon"></ion-icon>
+            <h3 class="fw-bold mb-0">100%</h3>
+            <p class="small text-muted mb-0">Natural</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <ion-icon name="star-outline" class="stat-icon"></ion-icon>
+            <h3 class="fw-bold mb-0">4.9★</h3>
+            <p class="small text-muted mb-0">Rating</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <ion-icon name="location-outline" class="stat-icon"></ion-icon>
+            <h3 class="fw-bold mb-0">50+</h3>
+            <p class="small text-muted mb-0">Stores</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ionic Cards - Flash Deals -->
+  <section class="flash-deals py-4">
+    <div class="container">
+      <div class="text-center mb-4">
+        <ion-badge color="danger" class="mb-2">🔥 FLASH DEALS</ion-badge>
+        <h2 class="fw-bold mb-2">Today's Special Offers</h2>
+        <p class="text-muted">
+          Limited time only - Grab them before they're gone!
+        </p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6" *ngFor="let deal of flashDeals">
+          <ion-card class="deal-card m-0">
+            <ion-card-header>
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <ion-card-subtitle>Limited Offer</ion-card-subtitle>
+                  <ion-card-title class="fw-bold"
+                    >{{ deal.title }}</ion-card-title
+                  >
+                </div>
+                <ion-chip color="danger">
+                  <ion-icon name="time-outline"></ion-icon>
+                  <ion-label>{{ deal.timeLeft }}</ion-label>
+                </ion-chip>
+              </div>
+            </ion-card-header>
+            <ion-card-content>
+              <div class="d-flex align-items-center gap-3">
+                <img [src]="deal.image" class="deal-image" [alt]="deal.title" />
+                <div class="flex-grow-1">
+                  <p class="mb-2">{{ deal.description }}</p>
+                  <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="text-decoration-line-through text-muted"
+                      >₱{{ deal.originalPrice }}</span
+                    >
+                    <span class="h4 mb-0 text-danger fw-bold"
+                      >₱{{ deal.salePrice }}</span
+                    >
+                    <ion-badge color="success"
+                      >Save {{ deal.discount }}%</ion-badge
+                    >
+                  </div>
+                  <ion-button
+                    size="small"
+                    expand="block"
+                    (click)="addToCart(deal)"
+                  >
+                    <ion-icon slot="start" name="cart"></ion-icon>
+                    Add to Cart
+                  </ion-button>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dog Photo Spot 2 - Single Large Photo -->
+  <section class="dog-photo-banner py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <div class="large-dog-photo">
+            <img
+              [src]="featuredDogPhoto.image"
+              [alt]="featuredDogPhoto.caption"
+              class="featured-dog-img"
+            />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <ion-badge color="primary" class="mb-3">CUSTOMER SPOTLIGHT</ion-badge>
+          <h2 class="fw-bold mb-3">{{ featuredDogPhoto.caption }}</h2>
+          <p class="lead mb-3">{{ featuredDogPhoto.story }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products with Bootstrap Grid -->
+  <section class="products-section py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <ion-badge color="primary" class="mb-2">OUR BESTSELLERS</ion-badge>
+        <h2 class="fw-bold mb-2">Premium Dog Food Collection</h2>
+        <p class="text-muted">Tail-wagging flavors your dog will love</p>
+      </div>
+
+      <div class="row g-4">
+        <div
+          class="col-12 col-md-6 col-lg-4"
+          *ngFor="let product of products; let i = index"
+        >
+          <div class="product-card h-100" [class.popular]="i === 0">
+            <div class="product-badge" *ngIf="i === 0">
+              <ion-badge color="danger">🔥 POPULAR</ion-badge>
+            </div>
+            <div class="product-image-wrapper">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                class="product-img"
+              />
+              <div class="product-overlay">
+                <ion-button
+                  size="small"
+                  color="light"
+                  shape="round"
+                  (click)="openQuickView(product)"
+                >
+                  <ion-icon slot="start" name="eye"></ion-icon>
+                  Quick View
+                </ion-button>
+              </div>
+            </div>
+            <div class="product-info">
+              <div
+                class="d-flex justify-content-between align-items-start mb-2"
+              >
+                <h3 class="product-name mb-0">{{ product.name }}</h3>
+                <ion-icon name="heart-outline" class="wishlist-icon"></ion-icon>
+              </div>
+              <div class="d-flex align-items-center mb-2">
+                <ion-icon name="star" color="warning"></ion-icon>
+                <ion-icon name="star" color="warning"></ion-icon>
+                <ion-icon name="star" color="warning"></ion-icon>
+                <ion-icon name="star" color="warning"></ion-icon>
+                <ion-icon name="star-half" color="warning"></ion-icon>
+                <span class="small text-muted ms-2">(128 reviews)</span>
+              </div>
+              <p class="small text-muted mb-3">{{ product.description }}</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="product-price">₱{{ product.price }}</span>
+                  <span class="text-muted small">/kg</span>
+                </div>
+                <ion-button
+                  size="small"
+                  color="primary"
+                  (click)="addToCart(product)"
+                >
+                  <ion-icon slot="icon-only" name="cart"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dog Photo Spot 3 - Grid Gallery -->
+  <section class="dog-gallery-section py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <ion-badge color="warning" class="mb-2">📸 GALLERY</ion-badge>
+        <h2 class="fw-bold mb-2">Chowly Dogs Around the World</h2>
+        <p class="text-muted">Join our growing community of happy pets</p>
+      </div>
+      <div class="row g-2">
+        <div
+          class="col-6 col-md-4 col-lg-2"
+          *ngFor="let galleryPhoto of dogGallery"
+        >
+          <div class="gallery-photo-card">
+            <img
+              [src]="galleryPhoto.image"
+              [alt]="galleryPhoto.name"
+              class="gallery-img"
+            />
+            <div class="gallery-overlay">
+              <ion-icon name="heart" color="danger"></ion-icon>
+              <p class="small mb-0 text-white fw-bold">
+                {{ galleryPhoto.name }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap Accordion - FAQ -->
+  <section class="faq-section py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <ion-badge color="secondary" class="mb-2">FAQ</ion-badge>
+        <h2 class="fw-bold mb-2">Frequently Asked Questions</h2>
+        <p class="text-muted">Everything you need to know about Chowly</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item" *ngFor="let faq of faqs; let i = index">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  [class.collapsed]="i !== 0"
+                  type="button"
+                  [attr.data-bs-toggle]="'collapse'"
+                  [attr.data-bs-target]="'#faq' + i"
+                >
+                  <ion-icon [name]="faq.icon" class="me-2"></ion-icon>
+                  {{ faq.question }}
+                </button>
+              </h2>
+              <div
+                [id]="'faq' + i"
+                class="accordion-collapse collapse"
+                [class.show]="i === 0"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">{{ faq.answer }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features-section py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3" *ngFor="let feature of features">
+          <div class="feature-card text-center h-100">
+            <div class="feature-icon-wrapper mb-3">
+              <ion-icon [name]="feature.icon" class="feature-icon"></ion-icon>
+            </div>
+            <h4 class="fw-bold small">{{ feature.title }}</h4>
+            <p class="small text-muted mb-0">{{ feature.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap Carousel - Testimonials -->
+  <section class="testimonials-section py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <ion-badge color="tertiary" class="mb-2">TESTIMONIALS</ion-badge>
+        <h2 class="fw-bold mb-2">What Pet Parents Say</h2>
+        <p class="text-muted">Don't just take our word for it</p>
+      </div>
+
+      <div
+        id="testimonialCarousel"
+        class="carousel slide"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-inner">
+          <div
+            class="carousel-item"
+            [class.active]="i === 0"
+            *ngFor="let testimonial of testimonials; let i = index"
+          >
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="testimonial-card-large text-center">
+                  <img
+                    [src]="testimonial.avatar"
+                    [alt]="testimonial.name"
+                    class="testimonial-avatar-large mb-3"
+                  />
+                  <div class="stars mb-3">
+                    <ion-icon
+                      name="star"
+                      color="warning"
+                      *ngFor="let star of [1,2,3,4,5]"
+                    ></ion-icon>
+                  </div>
+                  <p class="lead mb-3">"{{ testimonial.review }}"</p>
+                  <h5 class="fw-bold mb-0">{{ testimonial.name }}</h5>
+                  <p class="text-muted small">Verified Customer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#testimonialCarousel"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#testimonialCarousel"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ionic List - Store Locator Preview -->
+  <section class="store-locator py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <ion-badge color="success" class="mb-3">FIND US</ion-badge>
+          <h2 class="fw-bold mb-3">Visit Our Stores</h2>
+          <p class="text-muted mb-4">
+            Find Chowly products at a store near you
+          </p>
+
+          <ion-list class="rounded-3 shadow-sm">
+            <ion-item *ngFor="let store of nearbyStores">
+              <ion-icon name="location" slot="start" color="primary"></ion-icon>
+              <ion-label>
+                <h3>{{ store.name }}</h3>
+                <p>{{ store.address }}</p>
+              </ion-label>
+              <ion-note slot="end">{{ store.distance }}</ion-note>
+            </ion-item>
+          </ion-list>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA with Bootstrap Toast Trigger -->
+  <section class="cta-section text-center py-5">
+    <div class="container">
+      <h2 class="fw-bold text-white mb-3">Ready to Make Your Dog Happier?</h2>
+      <p class="text-white mb-4 opacity-75">
+        Join thousands of happy pet parents today
+      </p>
+    </div>
+  </section>
+
+  <!-- Floating Action Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="success">
+      <ion-icon name="chatbubbles"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="light" data-desc="WhatsApp">
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="light" data-desc="Facebook">
+        <ion-icon name="logo-facebook"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="light" data-desc="Call Us">
+        <ion-icon name="call"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>

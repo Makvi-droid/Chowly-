@@ -1,0 +1,210 @@
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu" class="menu-button-custom"></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="custom-title">
+      <div class="title-content">
+        <ion-icon name="person-circle" class="title-icon"></ion-icon>
+        <span>Profile</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        <ion-badge color="danger" class="cart-badge">{{ cartCount }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="profile-container">
+    <!-- Profile Picture Section -->
+    <div class="profile-picture-section">
+      <div class="avatar-container">
+        <img [src]="profilePicture || 'assets/default-avatar.png'" alt="Profile Picture" class="profile-avatar">
+        <ion-button class="change-photo-btn" fill="clear" (click)="triggerFileInput()">
+          <ion-icon name="camera" slot="icon-only"></ion-icon>
+        </ion-button>
+        <input 
+          #fileInput 
+          type="file" 
+          accept="image/*" 
+          style="display: none;" 
+          (change)="onFileSelected($event)">
+      </div>
+      <h2>{{ fullName || 'Your Name' }}</h2>
+      <p class="user-email">{{ email || 'email@example.com' }}</p>
+    </div>
+
+    <!-- Personal Information Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="person-outline"></ion-icon>
+        Personal Information
+      </h3>
+      
+      <ion-item class="input-item">
+        <ion-label position="floating">Full Name</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="fullName"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">Email Address</ion-label>
+        <ion-input 
+          type="email" 
+          [(ngModel)]="email"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">Phone Number</ion-label>
+        <ion-input 
+          type="tel" 
+          [(ngModel)]="phoneNumber"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Address Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="location-outline"></ion-icon>
+        Address Information
+      </h3>
+      
+      <ion-item class="input-item">
+        <ion-label position="floating">Street Address</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="streetAddress"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">City</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="city"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">State/Province</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="stateProvince"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">Postal/ZIP Code</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="postalCode"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-label position="floating">Country</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="country"
+          [disabled]="!isEditing">
+        </ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Security Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        Security
+      </h3>
+      
+      <ion-item class="input-item" *ngIf="isEditing">
+        <ion-label position="floating">Current Password</ion-label>
+        <ion-input 
+          type="password" 
+          [(ngModel)]="currentPassword">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" *ngIf="isEditing">
+        <ion-label position="floating">New Password</ion-label>
+        <ion-input 
+          type="password" 
+          [(ngModel)]="newPassword">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" *ngIf="isEditing">
+        <ion-label position="floating">Confirm New Password</ion-label>
+        <ion-input 
+          type="password" 
+          [(ngModel)]="confirmNewPassword">
+        </ion-input>
+      </ion-item>
+
+      <ion-button 
+        expand="block" 
+        class="change-password-btn"
+        *ngIf="!isEditing"
+        (click)="toggleEdit()">
+        Change Password
+      </ion-button>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-section">
+      <ion-button 
+        expand="block" 
+        class="edit-button"
+        *ngIf="!isEditing"
+        (click)="toggleEdit()">
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        Edit Profile
+      </ion-button>
+
+      <div class="edit-actions" *ngIf="isEditing">
+        <ion-button 
+          expand="block" 
+          class="save-button"
+          (click)="saveProfile()">
+          <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+          Save Changes
+        </ion-button>
+
+        <ion-button 
+          expand="block" 
+          fill="outline"
+          class="cancel-button"
+          (click)="cancelEdit()">
+          <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+          Cancel
+        </ion-button>
+      </div>
+
+      <ion-button 
+        expand="block" 
+        fill="clear"
+        color="danger"
+        class="logout-button"
+        (click)="logout()">
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Logout
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

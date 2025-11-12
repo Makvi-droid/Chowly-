@@ -1,0 +1,93 @@
+<ion-header>
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="signup-container">
+    <div class="logo-section">
+      <ion-icon name="paw" class="logo-icon"></ion-icon>
+      <h1>Join Chowly</h1>
+      <p>Create your account to get started</p>
+    </div>
+
+    <form class="signup-form">
+      <ion-item class="input-item">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="text" 
+          placeholder="Full Name" 
+          [(ngModel)]="fullName"
+          name="fullName"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="email" 
+          placeholder="Email Address" 
+          [(ngModel)]="email"
+          name="email"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="call-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="tel" 
+          placeholder="Phone Number" 
+          [(ngModel)]="phoneNumber"
+          name="phoneNumber"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="password" 
+          placeholder="Password" 
+          [(ngModel)]="password"
+          name="password"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="password" 
+          placeholder="Confirm Password" 
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <div class="terms-section">
+        <ion-checkbox [(ngModel)]="acceptTerms" name="acceptTerms"></ion-checkbox>
+        <label>
+          I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+        </label>
+      </div>
+
+      <ion-button 
+        expand="block" 
+        class="signup-button"
+        (click)="signup()"
+        [disabled]="!acceptTerms">
+        Create Account
+      </ion-button>
+
+      <div class="login-link">
+        <p>Already have an account? <a [routerLink]="['/login']">Login</a></p>
+      </div>
+    </form>
+  </div>
+</ion-content>

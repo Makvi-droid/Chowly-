@@ -1,0 +1,775 @@
+// Color Variables
+$primary-color: #ff6b35;
+$secondary-color: #f7931e;
+$success-color: #4caf50;
+$warning-color: #ffc107;
+$danger-color: #dc3545;
+$light-bg: #fff8f0;
+$gradient-start: #ff6b35;
+$gradient-end: #f7931e;
+
+// Logo Text
+.logo-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, $gradient-start, $gradient-end);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+// Promo Banner
+.promo-banner {
+  --background: #ffc107;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Bootstrap Carousel Hero
+.hero-carousel {
+  position: relative;
+  
+  .carousel {
+    height: 500px;
+    
+    @media (min-width: 768px) {
+      height: 600px;
+    }
+  }
+  
+  .carousel-inner,
+  .carousel-item {
+    height: 100%;
+  }
+}
+
+.carousel-slide {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  
+  &.slide-1 {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  }
+  
+  &.slide-2 {
+    background: linear-gradient(135deg, #4caf50 0%, #81c784 100%);
+  }
+  
+  &.slide-3 {
+    background: linear-gradient(135deg, #9c27b0 0%, #ba68c8 100%);
+  }
+}
+
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.carousel-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 700px;
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-badge {
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.text-gradient-white {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button {
+  --background: white;
+  --color: #{$primary-color};
+  --border-radius: 50px;
+  font-weight: 600;
+  text-transform: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  padding: 20px;
+}
+
+// Filter Section
+.filter-section {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  
+  ion-segment {
+    --background: #f5f5f5;
+  }
+}
+
+// Dog Photo Spots
+.dog-photo-spot {
+  background: white;
+}
+
+.dog-photo-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+    .dog-photo-overlay {
+      opacity: 1;
+    }
+
+    .dog-photo-img {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.dog-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.dog-photo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 1rem;
+  color: white;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+}
+
+// Dog Photo Banner - Featured Large Photo
+.dog-photo-banner {
+  background: linear-gradient(135deg, #f9f9f9, #ffffff);
+}
+
+.large-dog-photo {
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.featured-dog-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Dog Gallery Section
+.dog-gallery-section {
+  background: $light-bg !important;
+}
+
+.gallery-photo-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px) rotate(2deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-img {
+      transform: scale(1.15);
+    }
+  }
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.85), rgba(247, 147, 30, 0.85));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  ion-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    animation: heartBeat 1.5s infinite;
+  }
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+// Stats Section
+.stats-section {
+  background: white;
+}
+
+.stat-card {
+  padding: 1.5rem 1rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f5f5f5, #ffffff);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: $primary-color;
+  margin-bottom: 0.5rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+// Flash Deals
+.flash-deals {
+  background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+}
+
+.deal-card {
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  
+  &:hover {
+    border-color: $danger-color;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(220, 53, 69, 0.2);
+  }
+}
+
+.deal-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+// Products Section
+.products-section {
+  background: linear-gradient(180deg, #f9f9f9 0%, #ffffff 100%);
+}
+
+.product-card {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-15px) rotate(1deg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    border-color: $primary-color;
+
+    .product-overlay {
+      opacity: 1;
+    }
+    
+    .product-img {
+      transform: scale(1.15) rotate(-2deg);
+    }
+  }
+
+  &.popular {
+    border-color: $danger-color;
+    box-shadow: 0 8px 25px rgba(220, 53, 69, 0.2);
+  }
+}
+
+.product-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 3;
+  animation: wiggle 1s infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+  overflow: hidden;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.product-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.9), rgba(247, 147, 30, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.wishlist-icon {
+  font-size: 1.8rem;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: $danger-color;
+    transform: scale(1.2);
+  }
+}
+
+.product-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: $primary-color;
+}
+
+// FAQ Accordion
+.faq-section {
+  .accordion-item {
+    border: none;
+    margin-bottom: 1rem;
+    border-radius: 15px !important;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+  }
+  
+  .accordion-button {
+    background: white;
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.05rem;
+    
+    &:not(.collapsed) {
+      background: linear-gradient(135deg, $gradient-start, $gradient-end);
+      color: white;
+      
+      ion-icon {
+        color: white;
+      }
+    }
+    
+    &:focus {
+      box-shadow: none;
+    }
+    
+    ion-icon {
+      font-size: 1.5rem;
+      color: $primary-color;
+    }
+  }
+  
+  .accordion-body {
+    padding: 1.5rem;
+    background: #fafafa;
+  }
+}
+
+// Features Section
+.features-section {
+  background: white;
+}
+
+.feature-card {
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff8f0, #ffffff);
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+
+  &:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border-color: $primary-color;
+    
+    .feature-icon-wrapper {
+      transform: rotate(360deg) scale(1.1);
+    }
+  }
+}
+
+.feature-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, $gradient-start, $gradient-end);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  transition: all 0.5s ease;
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  color: white;
+}
+
+// Testimonials Carousel
+.testimonials-section {
+  background: $light-bg !important;
+}
+
+.testimonial-card-large {
+  background: white;
+  padding: 3rem 2rem;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-avatar-large {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid $light-bg;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  display: block;
+}
+
+.stars {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 1.5rem;
+  }
+}
+
+// Store Locator
+.store-locator {
+  background: white;
+  
+  ion-list {
+    border-radius: 15px;
+  }
+}
+
+.map-placeholder {
+  height: 400px;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  .map-icon {
+    font-size: 5rem;
+    color: #1976d2;
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+// Newsletter Section
+.newsletter-section {
+  background: linear-gradient(135deg, $gradient-start, $gradient-end);
+  position: relative;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  }
+
+  &::before {
+    top: -50%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+  }
+
+  &::after {
+    bottom: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+  }
+}
+
+.newsletter-icon {
+  font-size: 4rem;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.input-group {
+  max-width: 600px;
+  margin: 0 auto;
+  
+  .form-control {
+    border-radius: 50px 0 0 50px;
+    padding: 1rem 1.5rem;
+    border: none;
+    font-size: 1.05rem;
+    
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.3);
+    }
+  }
+  
+  .input-group-btn {
+    --border-radius: 0 50px 50px 0;
+    margin: 0;
+  }
+}
+
+// CTA Section
+.cta-section {
+  background: linear-gradient(135deg, #333, #555);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0 !important;
+}
+
+// Floating Action Button
+ion-fab-button[data-desc] {
+  position: relative;
+  
+  &::before {
+    content: attr(data-desc);
+    position: absolute;
+    right: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    font-size: 0.85rem;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .carousel-slide {
+    .display-4 {
+      font-size: 2rem;
+    }
+    
+    .lead {
+      font-size: 1rem;
+    }
+  }
+  
+  .product-image-wrapper {
+    height: 200px;
+  }
+  
+  .deal-image {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .testimonial-card-large {
+    padding: 2rem 1.5rem;
+  }
+
+  .large-dog-photo {
+    margin-bottom: 2rem;
+  }
+}
+
+// Smooth Scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, $gradient-start, $gradient-end);
+  border-radius: 10px;
+  
+  &:hover {
+    background: linear-gradient(135deg, darken($gradient-start, 10%), darken($gradient-end, 10%));
+  }
+}

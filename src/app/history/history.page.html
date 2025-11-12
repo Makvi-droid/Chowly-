@@ -1,0 +1,117 @@
+<ion-header [translucent]="true" class="history-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="business"></ion-icon>
+        <span>Company History</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="history-content">
+  <div class="history-container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <div class="company-logo">
+          <ion-icon name="paw"></ion-icon>
+        </div>
+        <h1 class="company-name">Chowly</h1>
+        <p class="tagline">Nourishing Dogs, Enriching Lives Since 2015</p>
+      </div>
+    </div>
+
+    <!-- Our Story Section -->
+    <ion-card class="story-card">
+      <ion-card-header>
+        <div class="section-icon">
+          <ion-icon name="book" color="success"></ion-icon>
+        </div>
+        <ion-card-title>Our Story</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="story-text">
+          Chowly was founded in 2015 by a group of passionate dog lovers who
+          believed that every dog deserves the best nutrition possible. What
+          started as a small kitchen operation has grown into a trusted brand
+          serving thousands of happy dogs across the Philippines.
+        </p>
+        <p class="story-text">
+          Our journey began when our founder's Golden Retriever, Max, struggled
+          with food allergies. Unable to find quality, affordable options in the
+          market, we decided to create our own. Today, we're proud to offer
+          premium dog food that combines nutrition, taste, and affordability.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section">
+      <h2 class="section-title">
+        <ion-icon name="time"></ion-icon>
+        Our Journey
+      </h2>
+
+      <div class="timeline">
+        <div
+          class="timeline-item"
+          *ngFor="let milestone of milestones; let i = index"
+          [class.slide-in]="true"
+          [style.animation-delay]="i * 0.1 + 's'"
+        >
+          <div class="timeline-marker">
+            <ion-icon
+              [name]="milestone.icon"
+              [color]="milestone.color"
+            ></ion-icon>
+          </div>
+          <ion-card class="timeline-card">
+            <div class="timeline-year">{{ milestone.year }}</div>
+            <h3 class="timeline-title">{{ milestone.title }}</h3>
+            <p class="timeline-description">{{ milestone.description }}</p>
+          </ion-card>
+        </div>
+      </div>
+    </div>
+
+    <!-- Values Section -->
+    <ion-card class="values-card">
+      <ion-card-header>
+        <div class="section-icon">
+          <ion-icon name="heart" color="danger"></ion-icon>
+        </div>
+        <ion-card-title>Our Core Values</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="values-grid">
+          <div class="value-item" *ngFor="let value of values">
+            <div class="value-icon">
+              <ion-icon [name]="value.icon" [color]="value.color"></ion-icon>
+            </div>
+            <h4>{{ value.title }}</h4>
+            <p>{{ value.description }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <h2 class="section-title">
+        <ion-icon name="bar-chart"></ion-icon>
+        Our Impact
+      </h2>
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of stats">
+          <ion-icon [name]="stat.icon" [color]="stat.color"></ion-icon>
+          <div class="stat-number">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

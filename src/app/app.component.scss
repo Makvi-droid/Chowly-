@@ -1,0 +1,98 @@
+* {
+    font-family: Verdana;
+}
+
+.menu-header-bg {
+    height: 180px;
+    width: 350px;
+    background: #FF7D29;
+    background: linear-gradient(90deg, #FFEEA9 0%, #FFBF78 100%);
+    box-shadow: 0px 1px 10px rgb(123, 64, 25);
+    transform: rotate(-15deg);
+    border-radius: 10px 10px 10px 50px;
+    margin-left: -18px;
+    margin-top: -40px;
+    margin-bottom: 60px;
+
+}
+
+.header-content {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+
+    img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid #B19470;
+        margin-right: 14px;
+    }
+
+    h2{
+        font-weight: 500;
+    }
+
+    p{
+        font-size: 12px;
+        color: #443627;
+        font-weight: 100;
+        letter-spacing: 0.4px;
+    }
+
+}
+
+.action-button {
+    display: flex;
+    flex-direction: column; // Stack buttons vertically
+    gap: 8px; // Add space between buttons
+    padding: 0 16px; // Add horizontal padding
+    margin-top: 20px; // Changed from -80px to positive
+    margin-bottom: 20px; // Increased spacing
+
+    ion-button{
+        text-transform: capitalize;
+        font-weight: 300;
+        --background: #7B4019;
+        --border-radius: 7px;
+        --box-shadow: none;
+    }
+
+    ion-icon{
+        margin-right: 1px;
+    }
+}
+
+.menu-items-list {
+    margin: 0px;
+    margin-top: 30px; 
+
+    ion-icon {
+        margin-right: 15px;
+        color: #7B4019;
+    }
+
+    ion-item { 
+        ::ng-deep {
+            --padding-start: 20px; 
+        }
+        margin-bottom: 10px;
+    }
+}
+
+.active {
+    border-left: 5px solid;
+    color: #FF7D29;
+    padding-left: 15px;
+    border-radius: 5px;
+    
+    ion-icon {
+        color: #FF7D29;
+    }
+
+    ::ng-deep {
+         --padding-start: 15px; 
+    }
+}

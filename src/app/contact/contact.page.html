@@ -1,0 +1,215 @@
+<ion-header [translucent]="true" class="contact-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="mail"></ion-icon>
+        <span>Contact Us</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contact-content">
+  <div class="contact-container">
+    <!-- Header Section -->
+    <div class="contact-intro">
+      <div class="intro-icon">
+        <ion-icon name="paw"></ion-icon>
+      </div>
+      <h1>Get in Touch</h1>
+      <p>
+        Have questions about our premium dog food products? We're here to help!
+      </p>
+    </div>
+
+    <!-- Contact Form -->
+    <ion-card class="contact-form-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="chatbubbles"></ion-icon>
+          Send us a Message
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+          <!-- Name Input -->
+          <div class="form-group">
+            <ion-item lines="none" class="form-item">
+              <ion-icon name="person" slot="start" color="primary"></ion-icon>
+              <ion-input
+                [(ngModel)]="formData.name"
+                name="name"
+                label="Full Name"
+                labelPlacement="stacked"
+                placeholder="Enter your name"
+                required
+                #name="ngModel"
+              ></ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="name.invalid && name.touched">
+              Name is required
+            </div>
+          </div>
+
+          <!-- Email Input -->
+          <div class="form-group">
+            <ion-item lines="none" class="form-item">
+              <ion-icon name="mail" slot="start" color="primary"></ion-icon>
+              <ion-input
+                [(ngModel)]="formData.email"
+                name="email"
+                type="email"
+                label="Email Address"
+                labelPlacement="stacked"
+                placeholder="your.email@example.com"
+                required
+                email
+                #email="ngModel"
+              ></ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="email.invalid && email.touched">
+              <span *ngIf="email.errors?.['required']">Email is required</span>
+              <span *ngIf="email.errors?.['email']"
+                >Please enter a valid email</span
+              >
+            </div>
+          </div>
+
+          <!-- Phone Input -->
+          <div class="form-group">
+            <ion-item lines="none" class="form-item">
+              <ion-icon name="call" slot="start" color="primary"></ion-icon>
+              <ion-input
+                [(ngModel)]="formData.phone"
+                name="phone"
+                type="tel"
+                label="Phone Number"
+                labelPlacement="stacked"
+                placeholder="+63 XXX XXX XXXX"
+                required
+                #phone="ngModel"
+              ></ion-input>
+            </ion-item>
+            <div class="error-message" *ngIf="phone.invalid && phone.touched">
+              Phone number is required
+            </div>
+          </div>
+
+          <!-- Subject Select -->
+          <div class="form-group">
+            <ion-item lines="none" class="form-item">
+              <ion-icon name="list" slot="start" color="primary"></ion-icon>
+              <ion-select
+                [(ngModel)]="formData.subject"
+                name="subject"
+                label="Subject"
+                labelPlacement="stacked"
+                placeholder="Select a subject"
+                required
+                #subject="ngModel"
+              >
+                <ion-select-option value="product-inquiry"
+                  >Product Inquiry</ion-select-option
+                >
+                <ion-select-option value="order-status"
+                  >Order Status</ion-select-option
+                >
+                <ion-select-option value="feedback">Feedback</ion-select-option>
+                <ion-select-option value="complaint"
+                  >Complaint</ion-select-option
+                >
+                <ion-select-option value="partnership"
+                  >Partnership Opportunity</ion-select-option
+                >
+                <ion-select-option value="other">Other</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <div
+              class="error-message"
+              *ngIf="subject.invalid && subject.touched"
+            >
+              Please select a subject
+            </div>
+          </div>
+
+          <!-- Message Textarea -->
+          <div class="form-group">
+            <ion-item lines="none" class="form-item textarea-item">
+              <ion-icon
+                name="document-text"
+                slot="start"
+                color="primary"
+              ></ion-icon>
+              <ion-textarea
+                [(ngModel)]="formData.message"
+                name="message"
+                label="Message"
+                labelPlacement="stacked"
+                placeholder="Tell us how we can help you and your furry friend..."
+                rows="6"
+                required
+                #message="ngModel"
+              ></ion-textarea>
+            </ion-item>
+            <div
+              class="error-message"
+              *ngIf="message.invalid && message.touched"
+            >
+              Message is required
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <ion-button
+            type="submit"
+            expand="block"
+            size="large"
+            class="submit-btn"
+            [disabled]="!contactForm.valid"
+          >
+            <ion-icon slot="start" name="send"></ion-icon>
+            Send Message
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Contact Info Cards -->
+    <div class="contact-info-section">
+      <h2 class="section-title">Other Ways to Reach Us</h2>
+
+      <div class="info-cards">
+        <ion-card class="info-card">
+          <div class="info-icon">
+            <ion-icon name="call" color="success"></ion-icon>
+          </div>
+          <h3>Phone</h3>
+          <p>+63 XXX XXX XXXX</p>
+          <span class="info-note">Mon-Sat, 8AM-6PM</span>
+        </ion-card>
+
+        <ion-card class="info-card">
+          <div class="info-icon">
+            <ion-icon name="mail" color="primary"></ion-icon>
+          </div>
+          <h3>Email</h3>
+          <p>support@dogfood.ph</p>
+          <span class="info-note">24/7 Support</span>
+        </ion-card>
+
+        <ion-card class="info-card">
+          <div class="info-icon">
+            <ion-icon name="location" color="danger"></ion-icon>
+          </div>
+          <h3>Location</h3>
+          <p>Quezon City</p>
+          <span class="info-note">Metro Manila, PH</span>
+        </ion-card>
+      </div>
+    </div>
+  </div>
+</ion-content>

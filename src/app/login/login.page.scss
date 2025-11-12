@@ -1,0 +1,176 @@
+ion-content {
+  --background: linear-gradient(to bottom, #fff8f0 0%, #ffffff 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 20px;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.6s ease;
+}
+
+.logo-icon {
+  font-size: 80px;
+  color: #FF914D;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  color: #FF914D;
+  font-size: 2em;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.logo-section p {
+  color: #666;
+  font-size: 1em;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.input-item {
+  --background: #f8f9fa;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  margin-bottom: 20px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --background: white;
+    border: 2px solid #FFBF78;
+  }
+
+  ion-icon {
+    color: #FF914D;
+    margin-right: 10px;
+    font-size: 20px;
+  }
+}
+
+.forgot-password {
+  text-align: right;
+  margin-bottom: 25px;
+  
+  a {
+    color: #FF914D;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #c17b45;
+    }
+  }
+}
+
+.login-button {
+  --background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  --border-radius: 12px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 20px;
+  text-transform: none;
+  box-shadow: 0 4px 12px rgba(234, 172, 102, 0.4);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(234, 172, 102, 0.5);
+  }
+}
+
+.signup-link {
+  text-align: center;
+  margin-top: 25px;
+  
+  p {
+    color: #666;
+    font-size: 0.95em;
+  }
+
+  a {
+    color: #FF914D;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #c17b45;
+    }
+  }
+}
+
+.custom-toolbar {
+  --background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  --color: white;
+  padding: 8px 0;
+  background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  box-shadow: 0 4px 12px rgba(193, 123, 69, 0.3);
+}
+
+.custom-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.title-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.title-icon {
+  font-size: 24px;
+}

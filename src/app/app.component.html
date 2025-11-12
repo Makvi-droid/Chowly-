@@ -1,0 +1,175 @@
+<ion-app>
+  <ion-menu menuId="main-menu" contentId="main">
+    <ion-content>
+      <div class="menu-header-bg"></div>
+      <div class="header-content">
+        <img
+          [src]="profilePicture || '../assets/images/dogy.jpeg'"
+          alt="Profile Picture"
+          class="profile-image"
+        />
+        <ion-label>
+          <h2>{{ fullName }}</h2>
+          <p class="user-email">{{ email }}</p>
+        </ion-label>
+      </div>
+
+      <!-- User Info Section -->
+      <div class="user-info-section" *ngIf="isLoggedIn">
+        <ion-item lines="none" class="info-item">
+          <ion-icon name="call-outline" slot="start"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <p class="info-label">Phone</p>
+            <h3>{{ phoneNumber || "Not provided" }}</h3>
+          </ion-label>
+        </ion-item>
+
+        <ion-item lines="none" class="info-item">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          <ion-label class="ion-text-wrap">
+            <p class="info-label">Address</p>
+            <h3>{{ address || "Not provided" }}</h3>
+          </ion-label>
+        </ion-item>
+      </div>
+
+      <div class="action-button">
+        <ion-button
+          routerLink="/profile"
+          routerDirection="forward"
+          expand="block"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="person" slot="start"></ion-icon>
+          View Profile
+        </ion-button>
+        <ion-button
+          *ngIf="!isLoggedIn"
+          routerLink="/login"
+          routerDirection="forward"
+          expand="block"
+          color="primary"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="log-in" slot="start"></ion-icon>
+          Login
+        </ion-button>
+      </div>
+
+      <ion-list class="menu-items-list">
+        <ion-item
+          routerLink="/home"
+          routerDirection="root"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="home" slot="start"></ion-icon>
+          <ion-label>Homepage</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/products"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="paw" slot="start"></ion-icon>
+          <ion-label>Products</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/cart"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="cart" slot="start"></ion-icon>
+          <ion-label>Cart</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/orders"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="bag-check" slot="start"></ion-icon>
+          <ion-label>My Orders</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/about"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="information-circle" slot="start"></ion-icon>
+          <ion-label>About</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/dev"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="code-slash" slot="start"></ion-icon>
+          <ion-label>Developers</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/history"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="business" slot="start"></ion-icon>
+          <ion-label>Company History</ion-label>
+        </ion-item>
+
+        <ion-item
+          routerLink="/contact"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="call" slot="start"></ion-icon>
+          <ion-label>Contact Us</ion-label>
+        </ion-item>
+
+        <ion-item
+          *ngIf="isLoggedIn"
+          (click)="logout()"
+          lines="none"
+          detail="false"
+          button
+        >
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <ion-label>Sign Out</ion-label>
+        </ion-item>
+
+        <ion-item
+          *ngIf="!isLoggedIn"
+          routerLink="/login"
+          lines="none"
+          detail="false"
+          routerLinkActive="active"
+          (click)="closeMenu()"
+        >
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          <ion-label>Sign In</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main"></ion-router-outlet>
+</ion-app>

@@ -1,0 +1,301 @@
+<ion-header [translucent]="true" class="cart-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="cart"></ion-icon>
+        <span>My Cart</span>
+        <ion-badge *ngIf="cart.length > 0" color="danger"
+          >{{ cart.length }}</ion-badge
+        >
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cart-content">
+  <div class="cart-container" *ngIf="cart.length > 0; else emptyCart">
+    <!-- Cart Items Section -->
+    <div class="cart-items-wrapper">
+      <div class="section-header">
+        <h2>
+          <ion-icon name="basket"></ion-icon>
+          Cart Items
+        </h2>
+        <ion-chip color="primary" outline="true">
+          <ion-label>{{ cart.length }} items</ion-label>
+        </ion-chip>
+      </div>
+
+      <div class="cart-items">
+        <ion-card
+          *ngFor="let item of cart; let i = index"
+          class="cart-item-card"
+          [class.slide-in]="true"
+          [style.animation-delay]="i * 0.1 + 's'"
+        >
+          <div class="card-content-wrapper">
+            <div class="item-image-wrapper">
+              <img [src]="item.image" [alt]="item.name" class="item-image" />
+              <ion-badge class="quantity-badge" color="tertiary"
+                >{{ item.quantity }}</ion-badge
+              >
+            </div>
+
+            <div class="item-details">
+              <h3 class="item-name">{{ item.name }}</h3>
+              <div class="item-meta">
+                <span class="unit-price">₱{{ item.price }} each</span>
+              </div>
+
+              <div class="quantity-controls">
+                <ion-button
+                  (click)="decreaseQuantity(item)"
+                  fill="solid"
+                  size="small"
+                  color="light"
+                  class="quantity-btn"
+                >
+                  <ion-icon name="remove" slot="icon-only"></ion-icon>
+                </ion-button>
+
+                <div class="quantity-display">
+                  <span>{{ item.quantity }}</span>
+                </div>
+
+                <ion-button
+                  (click)="increaseQuantity(item)"
+                  fill="solid"
+                  size="small"
+                  color="light"
+                  class="quantity-btn"
+                >
+                  <ion-icon name="add" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+            </div>
+
+            <div class="item-actions">
+              <div class="item-total">
+                <span class="total-label">Total</span>
+                <span class="total-price"
+                  >₱{{ item.price * item.quantity }}</span
+                >
+              </div>
+              <ion-button
+                (click)="removeItem(item)"
+                fill="clear"
+                color="danger"
+                class="delete-btn"
+              >
+                <ion-icon name="trash" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </ion-card>
+      </div>
+
+      <!-- Order Notes Section -->
+      <ion-card class="order-notes-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="document-text-outline"></ion-icon>
+            Order Notes (Optional)
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-textarea
+            [(ngModel)]="orderNotes"
+            placeholder="Add special instructions for your order..."
+            rows="3"
+            maxlength="200"
+          ></ion-textarea>
+          <div class="char-count">{{ orderNotes.length }}/200</div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="cart-summary">
+      <!-- Delivery Info Card -->
+      <ion-card class="delivery-info-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="location"></ion-icon>
+            Delivery Address
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div
+            class="address-content"
+            *ngIf="userInfo.fullName; else noAddress"
+          >
+            <p class="customer-name">{{ userInfo.fullName }}</p>
+            <p class="address-text">
+              {{ userInfo.streetAddress }}<br />
+              {{ userInfo.city }}, {{ userInfo.stateProvince }} {{
+              userInfo.postalCode }}
+            </p>
+            <p class="phone-text">
+              <ion-icon name="call"></ion-icon>
+              {{ userInfo.phoneNumber }}
+            </p>
+            <ion-button
+              size="small"
+              fill="outline"
+              routerLink="/profile"
+              class="edit-address-btn"
+            >
+              <ion-icon slot="start" name="create-outline"></ion-icon>
+              Edit Address
+            </ion-button>
+          </div>
+          <ng-template #noAddress>
+            <p class="no-address-text">
+              Please complete your profile to proceed
+            </p>
+            <ion-button expand="block" routerLink="/profile">
+              Complete Profile
+            </ion-button>
+          </ng-template>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Order Summary Card -->
+      <ion-card class="summary-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="calculator"></ion-icon>
+            Order Summary
+          </ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>₱{{ subtotal.toFixed(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span [class.free-tag]="deliveryFee === 0">
+              {{ deliveryFee > 0 ? '₱' + deliveryFee.toFixed(2) : 'FREE' }}
+            </span>
+          </div>
+          <div class="delivery-note" *ngIf="subtotal < 500 && subtotal > 0">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            <span>Free delivery on orders ₱500 and above</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span>Total Amount</span>
+            <span class="total-amount">₱{{ total.toFixed(2) }}</span>
+          </div>
+
+          <ion-button
+            expand="block"
+            (click)="proceedToPayment()"
+            class="checkout-btn"
+            size="large"
+            *ngIf="!showPaymentSection"
+          >
+            <ion-icon slot="start" name="card"></ion-icon>
+            Proceed to Payment
+          </ion-button>
+
+          <div class="secure-checkout">
+            <ion-icon name="shield-checkmark"></ion-icon>
+            <span>Secure Checkout</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Payment Methods Section -->
+      <ion-card
+        class="payment-card"
+        id="payment-section"
+        *ngIf="showPaymentSection"
+      >
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="wallet"></ion-icon>
+            Select Payment Method
+          </ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="payment-methods">
+            <div
+              *ngFor="let method of paymentMethods"
+              class="payment-method-item"
+              [class.selected]="selectedPaymentMethod === method.id"
+              (click)="selectPaymentMethod(method.id)"
+            >
+              <div class="method-icon">
+                <ion-icon [name]="method.icon"></ion-icon>
+              </div>
+              <div class="method-info">
+                <h4>{{ method.name }}</h4>
+                <p>{{ method.description }}</p>
+              </div>
+              <div class="method-radio">
+                <ion-icon
+                  [name]="selectedPaymentMethod === method.id ? 'radio-button-on' : 'radio-button-off'"
+                  [color]="selectedPaymentMethod === method.id ? 'primary' : 'medium'"
+                ></ion-icon>
+              </div>
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            (click)="confirmOrder()"
+            class="confirm-order-btn"
+            size="large"
+            [disabled]="!selectedPaymentMethod"
+          >
+            <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+            Place Order - ₱{{ total.toFixed(2) }}
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            fill="clear"
+            (click)="showPaymentSection = false"
+            size="small"
+          >
+            Back to Cart
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart-container">
+      <div class="empty-cart-content">
+        <div class="empty-icon-wrapper">
+          <ion-icon name="cart-outline"></ion-icon>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any items yet</p>
+
+        <div class="empty-features">
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle" color="success"></ion-icon>
+            <span>Quality Products</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle" color="success"></ion-icon>
+            <span>Fast Delivery</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="checkmark-circle" color="success"></ion-icon>
+            <span>Secure Payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>

@@ -1,0 +1,496 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar class="custom-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button
+        menuId="main-menu"
+        class="menu-button-custom"
+      ></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="custom-title">
+      <div class="title-content">
+        <ion-icon name="paw" class="title-icon"></ion-icon>
+        <span>Pawsome Products</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleFavoritesView()">
+        <ion-icon
+          slot="icon-only"
+          [name]="showFavoritesOnly ? 'heart' : 'heart-outline'"
+          [color]="showFavoritesOnly ? 'danger' : ''"
+        ></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToCart()">
+        <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+        <ion-badge color="danger" class="cart-badge" *ngIf="cartCount > 0"
+          >{{ cartCount }}</ion-badge
+        >
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-wrapper">
+    <!-- 🔍 Search Bar -->
+    <div class="search-section">
+      <div class="search-container">
+        <ion-searchbar
+          [(ngModel)]="searchTerm"
+          placeholder="Search dog food..."
+          animated
+          class="custom-searchbar"
+          (ionInput)="onSearch()"
+        ></ion-searchbar>
+      </div>
+    </div>
+
+    <!-- 🎯 Categories Filter -->
+    <div class="filter-section">
+      <div class="section-label">
+        <ion-icon name="filter-outline"></ion-icon>
+        Categories
+      </div>
+      <div class="filter-container">
+        <ion-chip
+          *ngFor="let category of categories"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)"
+          class="category-chip"
+        >
+          <ion-icon
+            [name]="getCategoryIcon(category)"
+            class="chip-icon"
+          ></ion-icon>
+          <ion-label>{{ category }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+
+    <!-- 📊 Sort & View Controls -->
+    <div class="controls-section">
+      <div class="section-header">
+        <div class="product-count">
+          <ion-icon name="cube-outline"></ion-icon>
+          <span>{{ filteredProducts.length }} products</span>
+        </div>
+        <div class="view-controls">
+          <ion-button
+            fill="outline"
+            size="small"
+            class="sort-btn"
+            (click)="toggleSortMenu()"
+          >
+            <ion-icon slot="start" name="swap-vertical-outline"></ion-icon>
+            Sort
+          </ion-button>
+          <ion-button
+            fill="clear"
+            size="small"
+            (click)="toggleView('grid')"
+            [color]="viewMode === 'grid' ? 'primary' : 'medium'"
+          >
+            <ion-icon slot="icon-only" name="grid-outline"></ion-icon>
+          </ion-button>
+          <ion-button
+            fill="clear"
+            size="small"
+            (click)="toggleView('list')"
+            [color]="viewMode === 'list' ? 'primary' : 'medium'"
+          >
+            <ion-icon slot="icon-only" name="list-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Sort Menu -->
+      <div class="sort-menu" *ngIf="showSortMenu">
+        <ion-list lines="none">
+          <ion-item
+            button
+            (click)="sortBy('name-asc')"
+            [class.active]="currentSort === 'name-asc'"
+          >
+            <ion-label>Name (A-Z)</ion-label>
+            <ion-icon
+              slot="end"
+              name="checkmark"
+              *ngIf="currentSort === 'name-asc'"
+            ></ion-icon>
+          </ion-item>
+          <ion-item
+            button
+            (click)="sortBy('name-desc')"
+            [class.active]="currentSort === 'name-desc'"
+          >
+            <ion-label>Name (Z-A)</ion-label>
+            <ion-icon
+              slot="end"
+              name="checkmark"
+              *ngIf="currentSort === 'name-desc'"
+            ></ion-icon>
+          </ion-item>
+          <ion-item
+            button
+            (click)="sortBy('price-asc')"
+            [class.active]="currentSort === 'price-asc'"
+          >
+            <ion-label>Price (Low to High)</ion-label>
+            <ion-icon
+              slot="end"
+              name="checkmark"
+              *ngIf="currentSort === 'price-asc'"
+            ></ion-icon>
+          </ion-item>
+          <ion-item
+            button
+            (click)="sortBy('price-desc')"
+            [class.active]="currentSort === 'price-desc'"
+          >
+            <ion-label>Price (High to Low)</ion-label>
+            <ion-icon
+              slot="end"
+              name="checkmark"
+              *ngIf="currentSort === 'price-desc'"
+            ></ion-icon>
+          </ion-item>
+          <ion-item
+            button
+            (click)="sortBy('rating-desc')"
+            [class.active]="currentSort === 'rating-desc'"
+          >
+            <ion-label>Highest Rated</ion-label>
+            <ion-icon
+              slot="end"
+              name="checkmark"
+              *ngIf="currentSort === 'rating-desc'"
+            ></ion-icon>
+          </ion-item>
+        </ion-list>
+      </div>
+    </div>
+
+    <!-- 🛍️ Products Display -->
+    <div *ngIf="!loading && filteredProducts.length > 0">
+      <!-- Grid View -->
+      <ion-grid class="products-grid" *ngIf="viewMode === 'grid'">
+        <ion-row>
+          <ion-col
+            size="6"
+            size-md="4"
+            size-lg="3"
+            *ngFor="let product of filteredProducts; let i = index"
+            class="product-col"
+            [style.animation-delay]="i * 0.05 + 's'"
+          >
+            <ion-card class="product-card">
+              <div
+                class="card-image-wrapper"
+                (click)="viewProductDetails(product)"
+              >
+                <img [src]="product.image" [alt]="product.name" />
+                <div class="image-overlay">
+                  <ion-button
+                    class="favorite-btn"
+                    fill="clear"
+                    (click)="toggleFavorite(product, $event)"
+                  >
+                    <ion-icon
+                      [name]="isFavorite(product.id) ? 'heart' : 'heart-outline'"
+                      [color]="isFavorite(product.id) ? 'danger' : ''"
+                    ></ion-icon>
+                  </ion-button>
+                </div>
+                <ion-badge
+                  class="category-badge"
+                  [color]="getCategoryColor(product.category)"
+                >
+                  {{ product.category }}
+                </ion-badge>
+                <ion-badge class="stock-badge" color="success">
+                  <ion-icon name="checkmark-circle"></ion-icon>
+                  In Stock
+                </ion-badge>
+              </div>
+
+              <div class="card-content">
+                <h3 class="product-name" (click)="viewProductDetails(product)">
+                  {{ product.name }}
+                </h3>
+                <p class="product-description">{{ product.description }}</p>
+
+                <!-- NEW: Quick View Button -->
+                <ion-button
+                  expand="block"
+                  fill="clear"
+                  size="small"
+                  class="view-details-btn"
+                  (click)="viewProductDetails(product)"
+                >
+                  <ion-icon
+                    slot="start"
+                    name="information-circle-outline"
+                  ></ion-icon>
+                  View Details
+                </ion-button>
+
+                <div class="card-footer">
+                  <div class="price-section">
+                    <span class="currency">₱</span>
+                    <span class="price">{{ product.price }}</span>
+                  </div>
+                  <ion-button
+                    class="add-to-cart-btn"
+                    fill="solid"
+                    color="secondary"
+                    size="small"
+                    (click)="addToCart(product, $event)"
+                  >
+                    <ion-icon slot="start" name="cart-outline"></ion-icon>
+                    Add
+                  </ion-button>
+                </div>
+
+                <div class="rating">
+                  <ion-icon
+                    *ngFor="let star of [1,2,3,4,5]"
+                    [name]="star <= product.rating ? 'star' : 'star-outline'"
+                    [color]="star <= product.rating ? 'warning' : 'medium'"
+                  ></ion-icon>
+                  <span class="rating-text">({{ product.rating }}.0)</span>
+                </div>
+              </div>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!-- List View -->
+      <div class="products-list" *ngIf="viewMode === 'list'">
+        <ion-card class="list-card" *ngFor="let product of filteredProducts">
+          <div class="list-card-content">
+            <div class="list-image" (click)="viewProductDetails(product)">
+              <img [src]="product.image" [alt]="product.name" />
+            </div>
+            <div class="list-details">
+              <div class="list-header">
+                <h3 (click)="viewProductDetails(product)">
+                  {{ product.name }}
+                </h3>
+                <ion-button
+                  fill="clear"
+                  size="small"
+                  (click)="toggleFavorite(product, $event)"
+                >
+                  <ion-icon
+                    [name]="isFavorite(product.id) ? 'heart' : 'heart-outline'"
+                    [color]="isFavorite(product.id) ? 'danger' : ''"
+                  ></ion-icon>
+                </ion-button>
+              </div>
+              <p class="list-description">{{ product.description }}</p>
+              <div class="list-meta">
+                <ion-badge [color]="getCategoryColor(product.category)"
+                  >{{ product.category }}</ion-badge
+                >
+                <div class="rating">
+                  <ion-icon
+                    *ngFor="let star of [1,2,3,4,5]"
+                    [name]="star <= product.rating ? 'star' : 'star-outline'"
+                    [color]="star <= product.rating ? 'warning' : 'medium'"
+                  ></ion-icon>
+                </div>
+              </div>
+              <div class="list-footer">
+                <div class="price-section">
+                  <span class="currency">₱</span>
+                  <span class="price">{{ product.price }}</span>
+                </div>
+                <div class="list-actions">
+                  <ion-button
+                    fill="outline"
+                    size="small"
+                    (click)="viewProductDetails(product)"
+                  >
+                    <ion-icon
+                      slot="start"
+                      name="information-circle-outline"
+                    ></ion-icon>
+                    Details
+                  </ion-button>
+                  <ion-button
+                    color="secondary"
+                    size="small"
+                    (click)="addToCart(product, $event)"
+                  >
+                    <ion-icon slot="start" name="cart-outline"></ion-icon>
+                    Add
+                  </ion-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="!loading && filteredProducts.length === 0" class="no-results">
+      <div class="no-results-content">
+        <ion-icon name="paw-outline" class="no-results-icon"></ion-icon>
+        <h3>No products found</h3>
+        <p>Try adjusting your search or filters</p>
+        <ion-button fill="outline" (click)="clearFilters()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Clear Filters
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Loading products...</p>
+    </div>
+  </div>
+</ion-content>
+
+<!-- 🆕 PRODUCT DETAIL MODAL -->
+<div
+  class="product-modal-backdrop"
+  *ngIf="showProductModal"
+  (click)="closeProductModal()"
+></div>
+<div
+  class="product-modal"
+  [class.show]="showProductModal"
+  *ngIf="selectedProduct"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Close Button -->
+    <ion-button
+      class="modal-close-btn"
+      fill="clear"
+      (click)="closeProductModal()"
+    >
+      <ion-icon slot="icon-only" name="close"></ion-icon>
+    </ion-button>
+
+    <!-- Product Image -->
+    <div class="modal-image-wrapper">
+      <img [src]="selectedProduct.image" [alt]="selectedProduct.name" />
+      <ion-badge
+        class="modal-category-badge"
+        [color]="getCategoryColor(selectedProduct.category)"
+      >
+        {{ selectedProduct.category }}
+      </ion-badge>
+      <ion-button
+        class="modal-favorite-btn"
+        fill="clear"
+        (click)="toggleFavorite(selectedProduct, $event)"
+      >
+        <ion-icon
+          [name]="isFavorite(selectedProduct.id) ? 'heart' : 'heart-outline'"
+          [color]="isFavorite(selectedProduct.id) ? 'danger' : ''"
+        ></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Product Details -->
+    <div class="modal-details">
+      <h2 class="modal-title">{{ selectedProduct.name }}</h2>
+
+      <!-- Rating & Reviews -->
+      <div class="modal-rating">
+        <div class="rating">
+          <ion-icon
+            *ngFor="let star of [1,2,3,4,5]"
+            [name]="star <= selectedProduct.rating ? 'star' : 'star-outline'"
+            [color]="star <= selectedProduct.rating ? 'warning' : 'medium'"
+          ></ion-icon>
+        </div>
+        <span class="review-count"
+          >{{ selectedProduct.reviews || 0 }} reviews</span
+        >
+      </div>
+
+      <!-- Price -->
+      <div class="modal-price">
+        <span class="currency">₱</span>
+        <span class="price">{{ selectedProduct.price }}</span>
+        <ion-badge color="success" class="stock-indicator">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          In Stock
+        </ion-badge>
+      </div>
+
+      <!-- Description -->
+      <div class="modal-section">
+        <h3 class="section-title">
+          <ion-icon name="document-text-outline"></ion-icon>
+          Description
+        </h3>
+        <p class="description-text">
+          {{ selectedProduct.fullDescription || selectedProduct.description }}
+        </p>
+      </div>
+
+      <!-- Product Info -->
+      <div class="modal-section">
+        <h3 class="section-title">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Product Information
+        </h3>
+        <div class="info-grid">
+          <div class="info-item">
+            <ion-icon name="scale-outline"></ion-icon>
+            <div>
+              <span class="info-label">Weight</span>
+              <span class="info-value"
+                >{{ selectedProduct.weight || 'N/A' }}</span
+              >
+            </div>
+          </div>
+          <div class="info-item">
+            <ion-icon name="barcode-outline"></ion-icon>
+            <div>
+              <span class="info-label">SKU</span>
+              <span class="info-value">{{ selectedProduct.sku || 'N/A' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingredients -->
+      <div class="modal-section" *ngIf="selectedProduct.ingredients">
+        <h3 class="section-title">
+          <ion-icon name="nutrition-outline"></ion-icon>
+          Ingredients
+        </h3>
+        <p class="ingredients-text">{{ selectedProduct.ingredients }}</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <ion-button
+          expand="block"
+          color="secondary"
+          size="large"
+          (click)="quickAddToCart(1)"
+        >
+          <ion-icon slot="start" name="cart-outline"></ion-icon>
+          Add to Cart - ₱{{ selectedProduct.price }}
+        </ion-button>
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="primary"
+          (click)="closeProductModal()"
+        >
+          Continue Shopping
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,244 @@
+.custom-toolbar {
+  --background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  --color: white;
+  padding: 8px 0;
+  background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  box-shadow: 0 4px 12px rgba(193, 123, 69, 0.3);
+}
+
+.custom-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.title-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.title-icon {
+  font-size: 24px;
+  animation: bounce 2s infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.menu-button-custom {
+  --color: white;
+  --background: rgba(255, 255, 255, 0.15);
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.cart-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+ion-content {
+  --background: linear-gradient(to bottom, #fff8f0 0%, #ffffff 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.profile-picture-section {
+  text-align: center;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  animation: fadeInDown 0.6s ease;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.avatar-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #FF914D;
+  box-shadow: 0 4px 12px rgba(255, 145, 77, 0.3);
+}
+
+.change-photo-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  --background: #FF914D;
+  --color: white;
+  --border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  --padding-start: 0;
+  --padding-end: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.profile-picture-section h2 {
+  color: #333;
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 10px 0 5px 0;
+}
+
+.user-email {
+  color: #666;
+  font-size: 0.95em;
+}
+
+.form-section {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  color: #FF914D;
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.input-item {
+  --background: #f8f9fa;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  margin-bottom: 15px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --background: white;
+    border: 2px solid #FFBF78;
+  }
+
+  ion-label {
+    color: #666;
+    font-weight: 500;
+  }
+
+  &[disabled] {
+    opacity: 0.7;
+  }
+}
+
+.button-section {
+  padding: 0 5px;
+  margin-bottom: 30px;
+}
+
+.edit-button,
+.save-button {
+  --background: linear-gradient(135deg, #eaac66 0%, #c17b45 100%);
+  --border-radius: 12px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  font-weight: 600;
+  margin: 10px 0;
+  text-transform: none;
+  box-shadow: 0 4px 12px rgba(234, 172, 102, 0.4);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(234, 172, 102, 0.5);
+  }
+}
+
+.cancel-button,
+.change-password-btn {
+  --border-radius: 12px;
+  --padding-top: 15px;
+  --padding-bottom: 15px;
+  font-weight: 600;
+  margin: 10px 0;
+  text-transform: none;
+  --border-color: #c17b45;
+  --color: #c17b45;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --background: rgba(234, 172, 102, 0.1);
+  }
+}
+
+.logout-button {
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  margin-top: 20px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.edit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

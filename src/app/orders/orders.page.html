@@ -1,0 +1,288 @@
+<ion-header [translucent]="true" class="orders-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button menuId="main-menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <ion-icon name="receipt"></ion-icon>
+        <span>My Orders</span>
+        <ion-badge *ngIf="orders.length > 0" color="primary"
+          >{{ orders.length }}</ion-badge
+        >
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="orders-content">
+  <!-- Statistics Cards -->
+  <div class="stats-container" *ngIf="orders.length > 0">
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="bag-check" color="primary"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h2>{{ getTotalOrders() }}</h2>
+          <p>Total Orders</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card">
+      <ion-card-content>
+        <div class="stat-icon">
+          <ion-icon name="cash" color="success"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <h2>₱{{ getTotalSpent().toFixed(2) }}</h2>
+          <p>Total Spent</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="orders-container" *ngIf="orders.length > 0; else noOrders">
+    <!-- Filters Section -->
+    <ion-card class="filters-card">
+      <ion-card-content>
+        <div class="filters-wrapper">
+          <div class="filter-group">
+            <ion-label>Status:</ion-label>
+            <ion-select
+              [(ngModel)]="selectedStatus"
+              (ionChange)="onFilterChange()"
+              interface="popover"
+              class="filter-select"
+            >
+              <ion-select-option
+                *ngFor="let status of statusOptions"
+                [value]="status.value"
+              >
+                {{ status.label }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+
+          <div class="filter-group">
+            <ion-label>Sort By:</ion-label>
+            <ion-select
+              [(ngModel)]="selectedSort"
+              (ionChange)="onFilterChange()"
+              interface="popover"
+              class="filter-select"
+            >
+              <ion-select-option
+                *ngFor="let sort of sortOptions"
+                [value]="sort.value"
+              >
+                {{ sort.label }}
+              </ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Orders List -->
+    <div class="orders-list">
+      <ion-card
+        *ngFor="let order of filteredOrders; let i = index"
+        class="order-card"
+        [class.slide-in]="true"
+        [style.animation-delay]="i * 0.1 + 's'"
+      >
+        <ion-card-header>
+          <div class="order-header">
+            <div class="order-id-section">
+              <ion-icon name="document-text" color="primary"></ion-icon>
+              <div>
+                <ion-card-subtitle>Order ID</ion-card-subtitle>
+                <ion-card-title class="order-id"
+                  >{{ order.orderId }}</ion-card-title
+                >
+              </div>
+            </div>
+            <ion-chip
+              [color]="getStatusColor(order.status)"
+              class="status-chip"
+            >
+              <ion-icon [name]="getStatusIcon(order.status)"></ion-icon>
+              <ion-label>{{ order.status }}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="order-details">
+            <!-- Date and Time -->
+            <div class="detail-row">
+              <ion-icon name="calendar-outline" color="medium"></ion-icon>
+              <span>{{ formatDate(order.date) }}</span>
+            </div>
+
+            <!-- Items Count -->
+            <div class="detail-row">
+              <ion-icon name="basket-outline" color="medium"></ion-icon>
+              <span>{{ order.items.length }} item(s)</span>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="detail-row">
+              <ion-icon name="card-outline" color="medium"></ion-icon>
+              <span>{{ order.paymentMethod }}</span>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="detail-row total-amount-row">
+              <ion-icon name="cash-outline" color="success"></ion-icon>
+              <span class="amount">₱{{ order.total.toFixed(2) }}</span>
+            </div>
+
+            <!-- Order Items Preview -->
+            <div class="items-preview">
+              <h4>Items:</h4>
+              <div class="items-list">
+                <div
+                  *ngFor="let item of order.items.slice(0, 3)"
+                  class="item-preview"
+                >
+                  <img
+                    [src]="item.image"
+                    [alt]="item.name"
+                    class="item-thumb"
+                  />
+                  <div class="item-info">
+                    <p class="item-name">{{ item.name }}</p>
+                    <p class="item-qty">Qty: {{ item.quantity }}</p>
+                  </div>
+                  <span class="item-price"
+                    >₱{{ (item.price * item.quantity).toFixed(2) }}</span
+                  >
+                </div>
+                <p *ngIf="order.items.length > 3" class="more-items">
+                  +{{ order.items.length - 3 }} more item(s)
+                </p>
+              </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="delivery-info">
+              <h4>
+                <ion-icon name="location"></ion-icon>
+                Delivery Address
+              </h4>
+              <p class="address">
+                {{ order.customerInfo.streetAddress }},<br />
+                {{ order.customerInfo.city }}, {{
+                order.customerInfo.stateProvince }} {{
+                order.customerInfo.postalCode }}
+              </p>
+            </div>
+
+            <!-- Order Notes -->
+            <div class="order-notes" *ngIf="order.orderNotes">
+              <h4>
+                <ion-icon name="chatbox-outline"></ion-icon>
+                Notes
+              </h4>
+              <p>{{ order.orderNotes }}</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="order-actions">
+            <ion-button
+              expand="block"
+              (click)="viewReceipt(order)"
+              class="receipt-btn"
+            >
+              <ion-icon slot="start" name="receipt-outline"></ion-icon>
+              View Receipt
+            </ion-button>
+
+            <div class="secondary-actions">
+              <ion-button
+                fill="outline"
+                size="small"
+                (click)="reorder(order)"
+                class="reorder-btn"
+              >
+                <ion-icon slot="start" name="repeat"></ion-icon>
+                Reorder
+              </ion-button>
+
+              <ion-button
+                fill="outline"
+                size="small"
+                color="danger"
+                (click)="cancelOrder(order)"
+                *ngIf="order.status !== 'Delivered' && order.status !== 'Cancelled'"
+                class="cancel-btn"
+              >
+                <ion-icon slot="start" name="close-circle"></ion-icon>
+                Cancel
+              </ion-button>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- No Results Message -->
+      <div
+        class="no-results"
+        *ngIf="filteredOrders.length === 0 && orders.length > 0"
+      >
+        <ion-icon name="search-outline"></ion-icon>
+        <h3>No orders found</h3>
+        <p>Try adjusting your filters</p>
+        <ion-button
+          fill="outline"
+          (click)="selectedStatus = 'all'; onFilterChange()"
+        >
+          Clear Filters
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Orders Template -->
+  <ng-template #noOrders>
+    <div class="empty-orders-container">
+      <div class="empty-orders-content">
+        <div class="empty-icon-wrapper">
+          <ion-icon name="receipt-outline"></ion-icon>
+        </div>
+        <h2>No orders yet</h2>
+        <p>
+          You haven't placed any orders. Start shopping to see your orders here!
+        </p>
+
+        <div class="empty-features">
+          <div class="feature-item">
+            <ion-icon name="shield-checkmark" color="success"></ion-icon>
+            <span>Secure Orders</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="time" color="success"></ion-icon>
+            <span>Order History</span>
+          </div>
+          <div class="feature-item">
+            <ion-icon name="repeat" color="success"></ion-icon>
+            <span>Easy Reordering</span>
+          </div>
+        </div>
+
+        <ion-button
+          expand="block"
+          routerLink="/home"
+          class="start-shopping-btn"
+        >
+          <ion-icon slot="start" name="cart"></ion-icon>
+          Start Shopping
+        </ion-button>
+      </div>
+    </div>
+  </ng-template>
+</ion-content>

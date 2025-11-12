@@ -1,0 +1,46 @@
+<ion-content>
+  <div class="login-container">
+    <div class="logo-section">
+      <ion-icon name="paw" class="logo-icon"></ion-icon>
+      <h1>Welcome to Chowly</h1>
+      <p>Login to continue</p>
+    </div>
+
+    <form class="login-form">
+      <ion-item class="input-item">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="email" 
+          placeholder="Email" 
+          [(ngModel)]="email"
+          name="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="input-item">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input 
+          type="password" 
+          placeholder="Password" 
+          [(ngModel)]="password"
+          name="password">
+        </ion-input>
+      </ion-item>
+
+      <div class="forgot-password">
+        <a [routerLink]="['/forgot-password']">Forgot Password?</a>
+      </div>
+
+      <ion-button 
+        expand="block" 
+        class="login-button"
+        (click)="login()">
+        Login
+      </ion-button>
+
+      <div class="signup-link">
+        <p>Don't have an account? <a [routerLink]="['/signup']">Sign Up</a></p>
+      </div>
+    </form>
+  </div>
+</ion-content>
